@@ -481,3 +481,22 @@
 # print("Original Inventory: ", inventory)
 # print("Backup Inventory: ", copy_inventory)
 # print("Total Inventory Value: ", total)
+
+def most_repeated(s):
+    freq = {}
+    for i in s:
+        if i in freq:
+            freq[i] += 1
+        else:
+            freq[i] = 1 
+    most_ch = ""
+    cnt = 0
+    for ch, coun in freq.items():
+        if coun > cnt:
+            cnt = coun 
+            most_ch = ch 
+    return most_ch, cnt 
+s = "sreeram is an intern"
+cha, most_count = most_repeated(s)
+print("Most repeated character: ", cha)
+print("Most count: ", most_count)
